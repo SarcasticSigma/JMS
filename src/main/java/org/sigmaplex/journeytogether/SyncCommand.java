@@ -1,0 +1,35 @@
+package org.sigmaplex.journeytogether;
+
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.mojang.logging.LogUtils;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.network.PacketDistributor;
+import org.slf4j.Logger;
+
+import java.util.Objects;
+import java.util.UUID;
+
+
+/*Thank you forestry CE https://github.com/thedarkcolour/ForestryCE/blob/1.20.1/src/main/java/forestry/core/commands/DumpCommand.java*/
+public class SyncCommand {
+    private static final Logger LOGGER = LogUtils.getLogger();
+
+    public static LiteralArgumentBuilder<CommandSourceStack> register() {
+        LiteralArgumentBuilder<CommandSourceStack> literal = Commands.literal("journeytogether");
+        return literal.then(Commands.literal("sync").executes(SyncCommand::sync));
+    }
+
+
+    private static int sync(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+        ServerPlayer player = ctx.getSource().getPlayerOrException();
+        LOGGER.info("Triggering map sync...");
+        JourneyTogetherPacketHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> player), new SyncPacket("Testing"));
+        return 1;
+    }
+}
