@@ -1,4 +1,4 @@
-package org.sigmaplex.journeytogether;
+package org.sigmaplex.journeytogether.networking;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraftforge.network.NetworkEvent;

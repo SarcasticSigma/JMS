@@ -1,4 +1,4 @@
-package org.sigmaplex.journeytogether;
+package org.sigmaplex.journeytogether.networking;
 
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
@@ -8,15 +8,11 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.network.PacketDistributor;
 import org.slf4j.Logger;
 
-import java.util.Objects;
-import java.util.UUID;
 
-
-/*Thank you forestry CE https://github.com/thedarkcolour/ForestryCE/blob/1.20.1/src/main/java/forestry/core/commands/DumpCommand.java*/
+/*Thank you forestry CE for showing me how to make a command https://github.com/thedarkcolour/ForestryCE/blob/1.20.1/src/main/java/forestry/core/commands/DumpCommand.java*/
 public class SyncCommand {
     private static final Logger LOGGER = LogUtils.getLogger();
 

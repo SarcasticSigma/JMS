@@ -1,5 +1,5 @@
 package org.sigmaplex.journeytogether;
-import org.jetbrains.annotations.NotNull;
+import org.sigmaplex.journeytogether.map.Map;
 
 import java.util.UUID;
 

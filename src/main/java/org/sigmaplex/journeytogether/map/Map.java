@@ -1,4 +1,4 @@
-package org.sigmaplex.journeytogether;
+package org.sigmaplex.journeytogether.map;
 
 public class Map {
     public String getHash() {

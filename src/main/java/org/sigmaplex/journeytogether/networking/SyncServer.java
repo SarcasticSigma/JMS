@@ -1,7 +1,10 @@
-package org.sigmaplex.journeytogether;
+package org.sigmaplex.journeytogether.networking;
 
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
+import org.sigmaplex.journeytogether.map.Map;
+import org.sigmaplex.journeytogether.map.MapBuilder;
+import org.sigmaplex.journeytogether.map.MapMerger;
 
 import java.io.IOException;
 import java.net.InetSocketAddress;

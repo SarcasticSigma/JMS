@@ -1,8 +1,8 @@
-package org.sigmaplex.journeytogether;
+package org.sigmaplex.journeytogether.map;
 
 public class MapBuilder {
 
-    MapBuilder(){
+    public MapBuilder(){
 
     }
 

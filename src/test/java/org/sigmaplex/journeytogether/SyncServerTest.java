@@ -1,13 +1,13 @@
 package org.sigmaplex.journeytogether;
 
 import org.junit.jupiter.api.*;
+import org.sigmaplex.journeytogether.networking.SyncServer;
 
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.sigmaplex.journeytogether.SyncServer.HELLO;
 
 class SyncServerTest {
     static SyncServer server;

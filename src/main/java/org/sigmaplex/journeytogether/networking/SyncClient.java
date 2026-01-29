@@ -1,22 +1,15 @@
-package org.sigmaplex.journeytogether;
+package org.sigmaplex.journeytogether.networking;
 
 // Handles communication with the HTTP SyncServer
 
-import com.google.gson.Gson;
-import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import org.sigmaplex.journeytogether.map.MapBuilder;
 
-import java.io.BufferedReader;
 import java.io.InputStream;
-import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
-import java.net.URLConnection;
 import java.nio.charset.StandardCharsets;
-
-import static org.sigmaplex.journeytogether.SyncServer.PORT;
-import static org.sigmaplex.journeytogether.SyncServer.IP;
 
 public class SyncClient {
     public static boolean clientNeedsSync(String token) {

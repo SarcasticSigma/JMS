@@ -1,4 +1,4 @@
-package org.sigmaplex.journeytogether;
+package org.sigmaplex.journeytogether.map;
 
 import org.jetbrains.annotations.NotNull;
 
@@ -6,7 +6,7 @@ public class MapMerger {
     private Map root;
     private Map[] maps;
 
-    MapMerger(@NotNull Map root, @NotNull Map[] maps){
+    public MapMerger(@NotNull Map root, @NotNull Map[] maps){
         if(maps.length == 0) {
             throw new IllegalArgumentException("Maps must have at least one element");
         }
