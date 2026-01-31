@@ -1,15 +1,18 @@
 package org.sigmaplex.journeytogether.map;
 
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import java.io.File;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class MapBuilderTest {
-
-    @BeforeEach
-    void setUp() {
+    @BeforeAll
+    static void setUp() {
+        MapBuilder.setDataPath(new File("C:\\Projects\\Java\\JourneyTogether\\run\\journeymap\\data\\sp\\New World"));
     }
 
     @AfterEach

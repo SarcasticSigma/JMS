@@ -104,8 +104,6 @@ public class MapData {
             });
 
             MessageDigest md = MessageDigest.getInstance("MD5");
-            System.out.println(digestList.size());
-            System.out.println(digestList);
             md.update(digestList.toString().getBytes());
 
             StringBuilder hash = new StringBuilder();
