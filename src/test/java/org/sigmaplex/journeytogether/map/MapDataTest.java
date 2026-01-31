@@ -55,12 +55,12 @@ class MapDataTest {
         MapData mapData = new MapData(tempRoot.toFile());
 
         // Verify some known folder names exist
-        assertTrue(mapData.getMapData().containsKey("overworld"));
-        assertTrue(mapData.getMapData().get("overworld").containsKey("3"));
-        assertTrue(mapData.getMapData().get("overworld").get("3").length > 0);
+        assertTrue(mapData.getData().containsKey("overworld"));
+        assertTrue(mapData.getData().get("overworld").containsKey("3"));
+        assertTrue(mapData.getData().get("overworld").get("3").length > 0);
 
         // Verify a specific file exists in the structure
-        File firstFile = mapData.getMapData().get("overworld").get("3")[0];
+        File firstFile = mapData.getData().get("overworld").get("3")[0];
         assertTrue(firstFile.getName().endsWith(".png"));
     }
 
@@ -100,5 +100,18 @@ class MapDataTest {
         String modifiedHash = mapDataModified.getHash();
 
         assertNotEquals(originalHash, modifiedHash, "Hash should change if a file is modified");
+    }
+
+
+    @Test
+    void testArtifactRestorationHashEquality() {
+        try {
+            MapData mapData = new MapData(tempRoot.toFile());
+            String expectedHash = mapData.getHash();
+            assertEquals(expectedHash, new MapData(mapData.getArtifact()).getHash());
+        } catch (Exception e) {
+            e.printStackTrace();
+            fail(e.getMessage());
+        }
     }
 }
