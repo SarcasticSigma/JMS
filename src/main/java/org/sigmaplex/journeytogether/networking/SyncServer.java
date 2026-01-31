@@ -15,7 +15,7 @@ import java.util.Objects;
 
 public class SyncServer {
     public static final int PORT = 4444;
-    public static final String IP = "127.0.0.1";
+    public static final String IP = "127.0.0.1"; // Needs to be config based.
     public static final String HELLO = "JourneyTogether-v1.0.0 Sync Server";
 
     public SyncServer() {

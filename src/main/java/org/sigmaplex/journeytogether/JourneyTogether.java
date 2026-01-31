@@ -31,6 +31,7 @@ import net.minecraftforge.registries.RegistryObject;
 import org.sigmaplex.journeytogether.core.SyncCommand;
 import org.sigmaplex.journeytogether.networking.JourneyTogetherPacketHandler;
 import org.sigmaplex.journeytogether.networking.SyncPacket;
+import org.sigmaplex.journeytogether.networking.SyncServer;
 import org.slf4j.Logger;
 
 // The value here should match an entry in the META-INF/mods.toml file
@@ -109,6 +110,7 @@ public class JourneyTogether {
     public void onServerStarting(ServerStartingEvent event) {
         // Do something when the server starts
         LOGGER.info("HELLO from server starting");
+        new SyncServer();
     }
 
     // You can use EventBusSubscriber to automatically register all static methods in the class annotated with @SubscribeEvent

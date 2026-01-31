@@ -1,38 +1,53 @@
 package org.sigmaplex.journeytogether.networking;
 
+import com.mojang.logging.LogUtils;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraftforge.network.NetworkEvent;
+import org.slf4j.Logger;
 
+import java.net.InetSocketAddress;
 import java.util.Objects;
 import java.util.function.Supplier;
 
 public class SyncPacket {
     private final String token;
+    private final InetSocketAddress address;
+    private static final Logger LOGGER = LogUtils.getLogger();
 
-    public SyncPacket(String token) {
+    public SyncPacket(InetSocketAddress address, String token) {
+        this.address = address;
         this.token = token;
     }
 
+
     public static void encode(SyncPacket msg, FriendlyByteBuf buf) {
+        buf.writeUtf(msg.address.getHostName() + ":" + msg.address.getPort());
         buf.writeUtf(msg.token);
     }
 
     public static SyncPacket decode(FriendlyByteBuf buf) {
-        return new SyncPacket(buf.readUtf());
+        String ipString = buf.readUtf();
+        String token = buf.readUtf();
+
+        return new SyncPacket(new InetSocketAddress(ipString.split(":")[0], Integer.parseInt(ipString.split(":")[1])), token);
     }
 
     public static void handle(SyncPacket msg, Supplier<NetworkEvent.Context> ctx) {
-        if(ctx.get().getDirection().getReceptionSide().isServer()){
-            throw new IllegalStateException("SyncPacket should never be received on the server");
-        }
-
         ctx.get().enqueueWork(() -> {
-            String ipAddress = Objects.requireNonNull(ctx.get().getSender()).getIpAddress();
-            SyncClient sc = new SyncClient(ipAddress);
+            try {
+                LOGGER.info("Received address: {}", msg.address);
+                LOGGER.info("Received token: {}", msg.token);
 
-            System.out.println("Received token: " + msg.token);
-            if(sc.clientNeedsSync(msg.token)){
-//                sc.syncData(msg.token);
+                SyncClient sc = new SyncClient(msg.address);
+                if (sc.clientNeedsSync(msg.token)) {
+                    LOGGER.info("Client needs sync, syncing");
+                    // sc.syncData(msg.token);
+                } else {
+                    LOGGER.info("Client is up to date.");
+                }
+            } catch (Exception ex) {
+                ex.printStackTrace();
+                LOGGER.error(ex.getMessage());
             }
         });
         ctx.get().setPacketHandled(true);

@@ -4,7 +4,9 @@ package org.sigmaplex.journeytogether.networking;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.mojang.logging.LogUtils;
 import org.sigmaplex.journeytogether.map.MapBuilder;
+import org.slf4j.Logger;
 
 import java.io.InputStream;
 import java.net.HttpURLConnection;
@@ -12,41 +14,42 @@ import java.net.InetSocketAddress;
 import java.net.SocketAddress;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.util.Objects;
 
 public class SyncClient {
+    private static final Logger LOGGER = LogUtils.getLogger();
+
     private final InetSocketAddress serverSocketAddress;
-    public SyncClient(String ipAddress) {
-        int port = SyncServer.PORT;
-        this.serverSocketAddress = new InetSocketAddress(ipAddress, port);
+
+    public SyncClient(InetSocketAddress ipAddress) {
+        this.serverSocketAddress = ipAddress;
     }
 
     public boolean clientNeedsSync(String token) {
         // This is not a secure app so this is fine.
-        String endpoint = String.format("http://%s/hash/", this.serverSocketAddress);
+        String endpoint = String.format("http://%s:%s/hash/", this.serverSocketAddress.getHostName(), this.serverSocketAddress.getPort());
 
-        try{
+        LOGGER.debug("Trying endpoint {}", endpoint);
+        try {
             URL url = new URL(endpoint);
-            HttpURLConnection c = (HttpURLConnection)url.openConnection();
+            HttpURLConnection c = (HttpURLConnection) url.openConnection();
             c.setRequestMethod("GET");
-//            We're on HTTP so this ain't secure bby. Using authorization+bearer because... fun?
+            // We're on HTTP so this ain't secure bby. Using authorization+bearer because... fun?
             c.addRequestProperty("Authorization", "Bearer " + token);
 
-
-            try(InputStream is = c.getInputStream()){
+            try (InputStream is = c.getInputStream()) {
                 String jsonData = new String(is.readAllBytes(), StandardCharsets.UTF_8);
                 JsonObject response = JsonParser.parseString(jsonData).getAsJsonObject();
-                String hash = null;
                 String clientHash = new MapBuilder().build().getHash();
-                if(response.get("status").getAsBoolean()){
-                   hash = response.get("serverHash").getAsString();
-                }
+                String hashServer = response.get("hash").getAsString();
 
-                if(hash == clientHash){
-                    return false;
+                if (!Objects.equals(hashServer, clientHash)) {
+                    return true;
                 }
             }
 
-        }catch(Exception e){
+        } catch (Exception e) {
+            e.printStackTrace();
             return false;
         }
 
