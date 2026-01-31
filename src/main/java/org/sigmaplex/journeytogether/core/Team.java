@@ -1,4 +1,4 @@
-package org.sigmaplex.journeytogether;
+package org.sigmaplex.journeytogether.core;
 
 import org.sigmaplex.journeytogether.map.Map;
 

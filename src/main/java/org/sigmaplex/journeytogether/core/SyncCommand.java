@@ -1,4 +1,4 @@
-package org.sigmaplex.journeytogether.networking;
+package org.sigmaplex.journeytogether.core;
 
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
@@ -9,6 +9,8 @@ import net.minecraft.commands.Commands;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.network.PacketDistributor;
+import org.sigmaplex.journeytogether.networking.JourneyTogetherPacketHandler;
+import org.sigmaplex.journeytogether.networking.SyncPacket;
 import org.slf4j.Logger;
 
 

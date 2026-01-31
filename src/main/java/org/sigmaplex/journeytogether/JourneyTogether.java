@@ -28,8 +28,8 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
+import org.sigmaplex.journeytogether.core.SyncCommand;
 import org.sigmaplex.journeytogether.networking.JourneyTogetherPacketHandler;
-import org.sigmaplex.journeytogether.networking.SyncCommand;
 import org.sigmaplex.journeytogether.networking.SyncPacket;
 import org.slf4j.Logger;
 

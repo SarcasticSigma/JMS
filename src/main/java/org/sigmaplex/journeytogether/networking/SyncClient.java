@@ -8,13 +8,21 @@ import org.sigmaplex.journeytogether.map.MapBuilder;
 
 import java.io.InputStream;
 import java.net.HttpURLConnection;
+import java.net.InetSocketAddress;
+import java.net.SocketAddress;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 
 public class SyncClient {
-    public static boolean clientNeedsSync(String token) {
+    private final InetSocketAddress serverSocketAddress;
+    public SyncClient(String ipAddress) {
+        int port = SyncServer.PORT;
+        this.serverSocketAddress = new InetSocketAddress(ipAddress, port);
+    }
+
+    public boolean clientNeedsSync(String token) {
         // This is not a secure app so this is fine.
-        String endpoint = String.format("http://%s:%s/mapHash", SyncServer.IP, SyncServer.PORT);
+        String endpoint = String.format("http://%s/hash/", this.serverSocketAddress);
 
         try{
             URL url = new URL(endpoint);
@@ -26,8 +34,7 @@ public class SyncClient {
 
             try(InputStream is = c.getInputStream()){
                 String jsonData = new String(is.readAllBytes(), StandardCharsets.UTF_8);
-                JsonParser parser = new JsonParser();
-                JsonObject response = parser.parse(jsonData).getAsJsonObject();
+                JsonObject response = JsonParser.parseString(jsonData).getAsJsonObject();
                 String hash = null;
                 String clientHash = new MapBuilder().build().getHash();
                 if(response.get("status").getAsBoolean()){
@@ -48,7 +55,7 @@ public class SyncClient {
     }
 
 
-    public static void syncData(String token) {
+    public void syncData(String token) {
         // Read client's map data from file system, zips it, and sends it to the server.
         // POST /token/map {CLIENT_MAP_DATA}
         // Overwrite client data with retrieved map data.

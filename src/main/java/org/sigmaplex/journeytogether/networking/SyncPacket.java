@@ -3,6 +3,7 @@ package org.sigmaplex.journeytogether.networking;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraftforge.network.NetworkEvent;
 
+import java.util.Objects;
 import java.util.function.Supplier;
 
 public class SyncPacket {
@@ -26,9 +27,12 @@ public class SyncPacket {
         }
 
         ctx.get().enqueueWork(() -> {
+            String ipAddress = Objects.requireNonNull(ctx.get().getSender()).getIpAddress();
+            SyncClient sc = new SyncClient(ipAddress);
+
             System.out.println("Received token: " + msg.token);
-            if(SyncClient.clientNeedsSync(msg.token)){
-                SyncClient.syncData(msg.token);
+            if(sc.clientNeedsSync(msg.token)){
+//                sc.syncData(msg.token);
             }
         });
         ctx.get().setPacketHandled(true);
