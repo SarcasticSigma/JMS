@@ -27,4 +27,11 @@ class MapBuilderTest {
         MapData dat = m.getData();
         dat.compress();
     }
+
+    @Test
+    void hash() {
+        Map m = new MapBuilder().build();
+        MapData dat = m.getData();
+        System.out.println(dat.getHash());
+    }
 }

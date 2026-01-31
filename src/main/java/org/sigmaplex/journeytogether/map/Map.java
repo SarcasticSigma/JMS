@@ -10,7 +10,7 @@ public class Map {
     }
 
     public String getHash() {
-        return "SOME MD5 HASH";
+        return this.data.getHash();
     }
 
     //    Converts the map into gzip bytes
