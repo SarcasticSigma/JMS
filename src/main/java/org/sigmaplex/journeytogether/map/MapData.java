@@ -33,27 +33,35 @@ public class MapData {
     }
 
 
-    public void compress() {
-        try (ZipOutputStream zos = new ZipOutputStream(new FileOutputStream("testingFile.zip"))) {
-            zos.setLevel(COMPRESSION_LEVEL);
-            for (String dimensionKey : mapData.keySet()) {
-                HashMap<String, File[]> dimensionData = mapData.get(dimensionKey);
-                for (String topologyKey : dimensionData.keySet()) {
-                    File[] images = dimensionData.get(topologyKey);
-                    for (File image : images) {
-                        String path = image.getAbsolutePath()
-                                .replace(root.getAbsolutePath(), "")
-                                .replaceFirst(Pattern.quote(FileSystems.getDefault().getSeparator()), "");
-                        System.out.println(path);
-                        zos.putNextEntry(new ZipEntry(path));
-                        try (FileInputStream imageData = new FileInputStream(image)) {
-                            zos.write(imageData.readAllBytes());
+    public File compress() {
+        try {
+            File tempFile = File.createTempFile("journeytogether-mapdata-", ".zip");
+            tempFile.deleteOnExit();
+            try (ZipOutputStream zos = new ZipOutputStream(new FileOutputStream(tempFile))) {
+                zos.setLevel(COMPRESSION_LEVEL);
+                for (String dimensionKey : mapData.keySet()) {
+                    HashMap<String, File[]> dimensionData = mapData.get(dimensionKey);
+                    for (String topologyKey : dimensionData.keySet()) {
+                        File[] images = dimensionData.get(topologyKey);
+                        for (File image : images) {
+                            String path = image.getAbsolutePath()
+                                    .replace(root.getAbsolutePath(), "")
+                                    .replaceFirst(Pattern.quote(FileSystems.getDefault().getSeparator()), "");
+                            System.out.println(path);
+                            zos.putNextEntry(new ZipEntry(path));
+                            try (FileInputStream imageData = new FileInputStream(image)) {
+                                zos.write(imageData.readAllBytes());
+                            }
                         }
                     }
                 }
+                zos.finish();
+            } catch (IOException e) {
+                throw new RuntimeException(e);
             }
-            zos.finish();
-        } catch (IOException e) {
+            return tempFile;
+        } catch (Exception e) {
+            e.printStackTrace();
             throw new RuntimeException(e);
         }
     }
