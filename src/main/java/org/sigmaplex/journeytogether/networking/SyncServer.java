@@ -87,11 +87,11 @@ public class SyncServer {
                 // Update the team map
                 exchange.sendResponseHeaders(200, 0);
                 exchange.getResponseHeaders().add("Content-Type", "application/gzip");
-                Map clientMap = mb.build(exchange.getRequestBody().readAllBytes());
-                Map serverMap = mb.build();
-                Map authoritativeMap = new MapMerger(serverMap, new Map[]{clientMap}).execute();
-                authoritativeMap.write();
-                exchange.getResponseBody().write(authoritativeMap.getBytes());
+//                Map clientMap = mb.build(exchange.getRequestBody().readAllBytes());
+//                Map serverMap = mb.build();
+//                Map authoritativeMap = new MapMerger(serverMap, new Map[]{clientMap}).execute();
+//                authoritativeMap.write();
+//                exchange.getResponseBody().write(authoritativeMap.getBytes());
             }
         }
 

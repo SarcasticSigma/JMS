@@ -1,22 +1,41 @@
 package org.sigmaplex.journeytogether.map;
 
+import java.io.File;
+
 public class Map {
+    private MapData data;
+
+    protected Map(MapData data) {
+        this.data = data;
+    }
+
     public String getHash() {
         return "SOME MD5 HASH";
     }
 
-//    Converts the map into gzip bytes
+    //    Converts the map into gzip bytes
     public int getBytes() {
         return 1;
     }
 
-//    Adds the map data from the given map into the current map
+    //    Adds the map data from the given map into the current map
     public void append(Map m) {
     }
-
-//    Writes the in memory map data to the file system
-    public void write() {
-
+    public MapData getData() {
+        return this.data;
     }
+//
+//    //    Writes the in memory map data to the file system
+//    public void write() {
+//
+//    }
+//
+//    private File compress() {
+//        return new File("");
+//    }
+////
+//    private GZIPOutputStream getCompressed(){
+//
+//    }
 
 }

@@ -41,7 +41,7 @@ public class SyncPacket {
                 SyncClient sc = new SyncClient(msg.address);
                 if (sc.clientNeedsSync(msg.token)) {
                     LOGGER.info("Client needs sync, syncing");
-                    // sc.syncData(msg.token);
+                     sc.syncData(msg.token);
                 } else {
                     LOGGER.info("Client is up to date.");
                 }

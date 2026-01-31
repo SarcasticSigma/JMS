@@ -31,7 +31,6 @@ public class SyncCommand {
         ServerPlayer player = ctx.getSource().getPlayerOrException();
         LOGGER.info("Sending Client Sync Packet...");
         try{
-            String ipAddress = ctx.getSource().getServer().getLocalIp();
             JourneyTogetherPacketHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> player), new SyncPacket(new InetSocketAddress(SyncServer.IP, SyncServer.PORT), "TESTING"));
         }catch(Exception e){
             e.printStackTrace();

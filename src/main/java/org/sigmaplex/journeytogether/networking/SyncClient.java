@@ -8,13 +8,15 @@ import com.mojang.logging.LogUtils;
 import org.sigmaplex.journeytogether.map.MapBuilder;
 import org.slf4j.Logger;
 
-import java.io.InputStream;
+import java.io.*;
 import java.net.HttpURLConnection;
 import java.net.InetSocketAddress;
 import java.net.SocketAddress;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.Objects;
+import java.util.zip.GZIPInputStream;
+import java.util.zip.GZIPOutputStream;
 
 public class SyncClient {
     private static final Logger LOGGER = LogUtils.getLogger();
@@ -61,6 +63,31 @@ public class SyncClient {
     public void syncData(String token) {
         // Read client's map data from file system, zips it, and sends it to the server.
         // POST /token/map {CLIENT_MAP_DATA}
+        String endpoint = String.format("http://%s:%s/map/", this.serverSocketAddress.getHostName(), this.serverSocketAddress.getPort());
+        try {
+            URL url = new URL(endpoint);
+            HttpURLConnection c = (HttpURLConnection) url.openConnection();
+            c.setRequestMethod("POST");
+            // We're on HTTP so this ain't secure bby. Using authorization+bearer because... fun?
+            c.addRequestProperty("Authorization", "Bearer " + token);
+            c.setDoOutput(true);
+
+            // Send the client's map
+            GZIPOutputStream os = new GZIPOutputStream(c.getOutputStream());
+            os.write(new MapBuilder().build().getBytes());
+
+            // Read the server's map response
+            GZIPInputStream is = new GZIPInputStream(c.getInputStream());
+
+            // Write the new map to the client
+            File recievedFile = new File("/receivedFile");
+            try (FileOutputStream fos = new FileOutputStream(recievedFile)) {
+                fos.write(is.readAllBytes());
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            return;
+        }
         // Overwrite client data with retrieved map data.
     }
 }

@@ -9,7 +9,6 @@ public class Player {
     private Team team;
     Player(UUID uuid){
         this.uuid = uuid;
-        this.map = new Map();
         this.team = new Team();
     }
 
