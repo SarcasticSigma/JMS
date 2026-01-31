@@ -2,6 +2,7 @@ package org.sigmaplex.journeytogether.networking;
 
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
+import org.jetbrains.annotations.NotNull;
 import org.sigmaplex.journeytogether.map.Map;
 import org.sigmaplex.journeytogether.map.MapBuilder;
 import org.sigmaplex.journeytogether.map.MapMerger;
@@ -17,7 +18,7 @@ public class SyncServer {
     public static final String IP = "127.0.0.1";
     public static final String HELLO = "JourneyTogether-v1.0.0 Sync Server";
 
-    SyncServer() {
+    public SyncServer() {
         try {
             HttpServer server = HttpServer.create();
             server.bind(new InetSocketAddress(IP, PORT), 10);
@@ -39,52 +40,58 @@ public class SyncServer {
                     exchange.sendResponseHeaders(200, 0);
                     String s = "{\"" + HELLO + "\"}";
                     exchange.getResponseBody().write(s.getBytes());
-                    exchange.close();
-                    return;
-                }
+                } else {
+                    List<String> authHeader = exchange.getRequestHeaders().get("Authorization");
 
-                List<String> authHeader = exchange.getRequestHeaders().get("Authorization");
-
-                if (!validateAuthorization(authHeader)) {
-                    exchange.sendResponseHeaders(401, -1);
-                    exchange.close();
-                    return;
-                }
-                MapBuilder mb = new MapBuilder();
-
-                if (uri.toString().startsWith("/map/") && exchange.getRequestMethod().equals("GET")) {
-//                    Get the team map
-                    exchange.sendResponseHeaders(200, 0);
-                    exchange.getResponseHeaders().add("Content-Type", "application/gzip");
-
-                    Map m = mb.build();
-                    exchange.getResponseBody().write(m.getBytes());
-                    //
-                    exchange.close();
-                }
-                if (uri.toString().startsWith("/map/") && exchange.getRequestMethod().equals("POST")) {
-//                    Update the team map
-                    exchange.sendResponseHeaders(200, 0);
-                    exchange.getResponseHeaders().add("Content-Type", "application/gzip");
-
-                    Map clientMap = mb.build(exchange.getRequestBody().readAllBytes());
-                    Map serverMap = mb.build();
-                    Map authoritativeMap = new MapMerger(serverMap, new Map[]{clientMap}).execute();
-                    authoritativeMap.write();
-                    exchange.getResponseBody().write(authoritativeMap.getBytes());
-                    exchange.close();
-                }
-                if (uri.toString().startsWith("/hash/") && exchange.getRequestMethod().equals("GET")) {
-//                    Get the hash for the team map
-                    exchange.sendResponseHeaders(200, 0);
-                    exchange.getResponseBody().write(("{\"hash\": \"teamHash\"}").getBytes());
-                    exchange.close();
+                    if (!validateAuthorization(authHeader)) {
+                        exchange.sendResponseHeaders(401, -1);
+                    } else if (uri.toString().startsWith("/map/")) {
+                        mapHandler(exchange);
+                    } else if (uri.toString().startsWith("/hash/")) {
+                        hashHandler(exchange);
+                    } else {
+                        exchange.sendResponseHeaders(404, 0);
+                    }
                 }
             } catch (Exception e) {
                 exchange.sendResponseHeaders(500, 0);
                 exchange.getResponseBody().write(("500 Internal Server Error").getBytes());
                 e.printStackTrace();
+            } finally {
                 exchange.close();
+            }
+        }
+
+
+        private static void hashHandler(@NotNull HttpExchange exchange) throws IOException {
+            if (exchange.getRequestMethod().equals("GET")) {
+                // Get the hash for the team map
+                exchange.sendResponseHeaders(200, 0);
+                exchange.getResponseBody().write(("{\"hash\": \"teamHash\"}").getBytes());
+            } else {
+                exchange.sendResponseHeaders(404, 0);
+            }
+        }
+
+
+        private static void mapHandler(@NotNull HttpExchange exchange) throws IOException {
+            MapBuilder mb = new MapBuilder();
+            if (exchange.getRequestMethod().equals("GET")) {
+                // Get the team map
+                exchange.sendResponseHeaders(200, 0);
+                exchange.getResponseHeaders().add("Content-Type", "application/gzip");
+
+                Map m = mb.build();
+                exchange.getResponseBody().write(m.getBytes());
+            } else if (exchange.getRequestMethod().equals("POST")) {
+                // Update the team map
+                exchange.sendResponseHeaders(200, 0);
+                exchange.getResponseHeaders().add("Content-Type", "application/gzip");
+                Map clientMap = mb.build(exchange.getRequestBody().readAllBytes());
+                Map serverMap = mb.build();
+                Map authoritativeMap = new MapMerger(serverMap, new Map[]{clientMap}).execute();
+                authoritativeMap.write();
+                exchange.getResponseBody().write(authoritativeMap.getBytes());
             }
         }
 
