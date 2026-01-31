@@ -13,6 +13,8 @@ import java.net.URI;
 import java.util.List;
 import java.util.Objects;
 
+
+// TODO: Finish this up.
 public class SyncServer {
     public static final int PORT = 4444;
     public static final String IP = "127.0.0.1"; // Needs to be config based.

@@ -15,9 +15,10 @@ public class MapMerger {
     }
     public Map execute(){
         for(Map m : maps) {
-            this.root.append(m);
-        }
+            MapData rootData = this.root.getData();
+            MapData appendData = m.getData();
 
+        }
         return root;
     }
 }

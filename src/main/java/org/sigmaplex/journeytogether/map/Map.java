@@ -1,5 +1,6 @@
 package org.sigmaplex.journeytogether.map;
 
+//TODO: Remove this class, we just need MapData
 import java.io.File;
 
 public class Map {

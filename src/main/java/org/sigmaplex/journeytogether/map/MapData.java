@@ -18,6 +18,8 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 import java.util.zip.ZipOutputStream;
 
+//TODO: refactor this into multiple classes
+
 public class MapData {
 
     private final OrderedHashMap<String, OrderedHashMap<String, File[]>> mapData = new OrderedHashMap<>();
