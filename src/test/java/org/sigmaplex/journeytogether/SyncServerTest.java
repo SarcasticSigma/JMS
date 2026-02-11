@@ -4,7 +4,6 @@ import org.junit.jupiter.api.*;
 import org.sigmaplex.journeytogether.networking.SyncServer;
 
 import java.net.*;
-import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -63,7 +62,6 @@ class SyncServerTest {
     @Test
     void testServerHash() {
         try {
-            String token = UUID.randomUUID().toString();
             URL url = new URL(String.format("http://%s:%s/hash/", socket.getHostName(), socket.getPort()));
             HttpURLConnection con = (HttpURLConnection) url.openConnection();
             con.addRequestProperty("Authorization", "Basic dGVzdGluZzp0ZXN0aW5n");

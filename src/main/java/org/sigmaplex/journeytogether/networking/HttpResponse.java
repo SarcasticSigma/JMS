@@ -7,12 +7,6 @@ public final class HttpResponse {
     private final byte[] body;
     private final ArrayList<HttpHeader> headers = new ArrayList<>();
 
-    public HttpResponse(int statusCode, byte[] body, ArrayList<HttpHeader> headers) {
-        this(statusCode, body);
-        for (HttpHeader header : headers) {
-            addHeader(header.name(), header.value());
-        }
-    }
 
     public HttpResponse(int statusCode) {
         this(statusCode, null);
