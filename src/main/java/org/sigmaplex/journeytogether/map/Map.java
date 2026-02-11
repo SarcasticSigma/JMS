@@ -15,8 +15,8 @@ public class Map {
     }
 
     //    Converts the map into gzip bytes
-    public int getBytes() {
-        return 1;
+    public byte[] getBytes() {
+        return new byte[0];
     }
 
     //    Adds the map data from the given map into the current map

@@ -30,6 +30,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import org.sigmaplex.journeytogether.core.SyncCommand;
 import org.sigmaplex.journeytogether.networking.JourneyTogetherPacketHandler;
+import org.sigmaplex.journeytogether.networking.SyncAuthenticator;
 import org.sigmaplex.journeytogether.networking.SyncPacket;
 import org.sigmaplex.journeytogether.networking.SyncServer;
 import org.slf4j.Logger;
@@ -110,7 +111,7 @@ public class JourneyTogether {
     public void onServerStarting(ServerStartingEvent event) {
         // Do something when the server starts
         LOGGER.info("HELLO from server starting");
-        new SyncServer();
+        SyncServer.start(new SyncAuthenticator());
     }
 
     // You can use EventBusSubscriber to automatically register all static methods in the class annotated with @SubscribeEvent

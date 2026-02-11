@@ -14,9 +14,12 @@ import java.net.InetSocketAddress;
 import java.net.SocketAddress;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Path;
 import java.util.Objects;
 import java.util.zip.GZIPInputStream;
 import java.util.zip.GZIPOutputStream;
+
+import static net.minecraftforge.fml.loading.FMLEnvironment.dist;
 
 public class SyncClient {
     private static final Logger LOGGER = LogUtils.getLogger();
@@ -28,6 +31,13 @@ public class SyncClient {
     }
 
     public boolean clientNeedsSync(String token) {
+        if(dist.isDedicatedServer()){
+            throw new RuntimeException("This method cannot be invoked on the server.");
+        }
+        Path mapPath = Path.of("journeymap/data/mp/A~Minecraft~Server_c6a829c1~928f~45a0~a52e~68bda94435e5");
+        MapBuilder.setDataPath(mapPath.toFile());
+
+
         // This is not a secure app so this is fine.
         String endpoint = String.format("http://%s:%s/hash/", this.serverSocketAddress.getHostName(), this.serverSocketAddress.getPort());
 
